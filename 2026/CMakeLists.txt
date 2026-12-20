@@ -22,8 +22,9 @@ add_subdirectory(../common/solver ${CMAKE_BINARY_DIR}/libs/solver)
 # usage: add_part(<day> <part> [shared sources...])
 function(add_part day part)
     set(tgt ${day}_${part})
+    set(test_tgt test_${day}_${part})
 
-    add_executable(${tgt} ${part}.c ${ARGN})
+    add_executable(${tgt} ${part}.c day_helpers.c ${ARGN})
     target_link_libraries(${tgt} PRIVATE sc solver util)
     target_compile_options(${tgt} PRIVATE 
         -Werror
@@ -35,6 +36,15 @@ function(add_part day part)
         RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         OUTPUT_NAME ${part}
     )
+
+    # Unit Tests
+    add_executable(${test_tgt} test.c day_helpers.c)
+    target_link_libraries(${test_tgt} PRIVATE unity util)
+
+    set_target_properties(${test_tgt} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        OUTPUT_NAME test
+    )
 endfunction()
 
 function(add_day day)
@@ -44,3 +54,4 @@ endfunction()
 
 add_subdirectory(day1)
 add_subdirectory(day2)
+add_subdirectory(day3)

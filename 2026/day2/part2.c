@@ -1,7 +1,7 @@
 #include "solver.h"
 #include "util.h"
 
-#include "this.h"
+#include "day_helpers.h"
 
 //--------------------------------------------------------------------------------
 //  Private State
