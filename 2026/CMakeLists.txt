@@ -3,7 +3,7 @@ project(aoc LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_EXTENSIONS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -39,7 +39,7 @@ function(add_part day part)
 
     # Unit Tests
     add_executable(${test_tgt} test.c day_helpers.c)
-    target_link_libraries(${test_tgt} PRIVATE unity util)
+    target_link_libraries(${test_tgt} PRIVATE unity util sc)
 
     set_target_properties(${test_tgt} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -55,3 +55,4 @@ endfunction()
 add_subdirectory(day1)
 add_subdirectory(day2)
 add_subdirectory(day3)
+add_subdirectory(day4)
