@@ -6,3 +6,7 @@ add_library(util
 )
 
 target_include_directories(util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+if(BUILD_TESTING)
+    add_subdirectory(test)
+endif()

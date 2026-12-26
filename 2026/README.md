@@ -20,3 +20,12 @@ Build all days/parts. This typically builds `part1` and `test` in the dayX direc
 ```bash
 cmake --build build --parallel
 ```
+
+## Unit Tests
+The utils lib defines unit tests. Run them as follows:
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+

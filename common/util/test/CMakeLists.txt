@@ -1,0 +1,10 @@
+function(add_util_test name)
+    add_executable(${name} ${name}.c)
+    target_link_libraries(${name} PRIVATE util unity)
+    add_test(NAME util.${name} COMMAND ${name})
+    set_tests_properties(util.${name} PROPERTIES LABELS util)
+endfunction()
+
+add_util_test(test_ndigs)
+add_util_test(test_digit)
+add_util_test(test_intpow10)
