@@ -31,7 +31,7 @@ int ndigs( ull n )
     return digs;
 }
 
-static ull intpow10( ull n )
+ull intpow10( ull n )
 {
     assert( n <= (ndigs((ull) (-1))));
 
@@ -43,6 +43,9 @@ static ull intpow10( ull n )
     return res;
 }
 
+/** Return 'which' digit of number n,
+ *  zero-indexed from ones-place. 
+ */
 int digit( ull n, ull which )
 {
     if( n == 0 ){

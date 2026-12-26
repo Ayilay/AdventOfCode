@@ -23,7 +23,8 @@ typedef union {
 
 void rmnewl( char* s );
 int  ndigs( ull n );
+int  digit( ull n, ull which );
 ull  gcd( ull u, ull v );
 ull  lcm( ull u, ull v );
 int  ctz( ull n);
-
+ull  intpow10( ull n );
