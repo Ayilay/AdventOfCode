@@ -3,7 +3,7 @@
 
 #include "util.h"
 
-/** Find the last newline of a string, and replace it with a null character.
+/** Replace the last newline of a string with a null character.
  */
 void rmnewl( char* s )
 {
@@ -29,6 +29,30 @@ int ndigs( ull n )
     }
 
     return digs;
+}
+
+static ull intpow10( ull n )
+{
+    assert( n <= (ndigs((ull) (-1))));
+
+    int res = 1;
+    while( n-- ){
+        res *= 10;
+    }
+
+    return res;
+}
+
+int digit( ull n, ull which )
+{
+    if( n == 0 ){
+        return 0;
+    }
+    if( which >= ndigs(n) ){
+        return 0;
+    }
+
+    return (n / intpow10(which)) % 10;
 }
 
 /** Count trailing zeros in binary number.
