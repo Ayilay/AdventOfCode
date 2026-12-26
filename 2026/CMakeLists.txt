@@ -39,7 +39,7 @@ function(add_part day part)
         OUTPUT_NAME ${part}
     )
 
-    # Unit Tests
+    # Unit Tests for each day (run manually by user, not by cmake)
     add_executable(${test_tgt} test.c day_helpers.c)
     target_link_libraries(${test_tgt} PRIVATE unity util sc)
 
@@ -54,8 +54,8 @@ function(add_day day)
     add_part(${day} part2 ${ARGN})
 endfunction()
 
-add_subdirectory(day1)
-add_subdirectory(day2)
-add_subdirectory(day3)
-add_subdirectory(day4)
-add_subdirectory(day5)
+# All of day1, day2 etc
+file(GLOB days day*)
+foreach(dir IN LISTS days)
+    add_subdirectory(${dir})
+endforeach()
