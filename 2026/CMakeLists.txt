@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
 project(aoc LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
@@ -20,11 +20,11 @@ add_subdirectory($ENV{HOME}/workspace/Libraries/unity ${CMAKE_BINARY_DIR}/libs/u
 add_subdirectory(../common/util ${CMAKE_BINARY_DIR}/libs/util)
 add_subdirectory(../common/solver ${CMAKE_BINARY_DIR}/libs/solver)
 
-# Builds one executable from <part>.c in the calling directory.
-# usage: add_part(<day> <part> [shared sources...])
-function(add_part day part)
+function(add_part part)
+    # Detect day1, day2 etc from directory name
+    cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME day)
+
     set(tgt ${day}_${part})
-    set(test_tgt test_${day}_${part})
 
     add_executable(${tgt} ${part}.c day_helpers.c ${ARGN})
     target_link_libraries(${tgt} PRIVATE sc solver util)
@@ -38,20 +38,31 @@ function(add_part day part)
         RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         OUTPUT_NAME ${part}
     )
+endfunction()
 
-    # Unit Tests for each day (run manually by user, not by cmake)
+function(add_day_test)
+    cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME day)
+    set(test_tgt test_${day})
+
+    # Unit Tests for each day can be run manually by user
     add_executable(${test_tgt} test.c day_helpers.c)
     target_link_libraries(${test_tgt} PRIVATE unity util sc)
 
     set_target_properties(${test_tgt} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-        OUTPUT_NAME test
+        OUTPUT_NAME ${test_tgt}
     )
+
+    add_test(NAME ${test_tgt} COMMAND ${test_tgt})
+    set_tests_properties(${test_tgt} PROPERTIES LABELS day_tests)
 endfunction()
 
 function(add_day day)
-    add_part(${day} part1 ${ARGN})
-    add_part(${day} part2 ${ARGN})
+    cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME day)
+
+    add_part(part1 ${ARGN})
+    add_part(part2 ${ARGN})
+    add_day_test(${ARGN})
 endfunction()
 
 # All of day1, day2 etc

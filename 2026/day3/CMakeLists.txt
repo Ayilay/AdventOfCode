@@ -1,2 +1,2 @@
-# If necessary, add more source files after 'part1'
-add_part(day3 part1)
+add_part(part1)
+add_day_test()

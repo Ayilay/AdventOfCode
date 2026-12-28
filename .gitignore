@@ -8,5 +8,6 @@ build
 part1
 part2
 test
+test_*
 
 sc
